@@ -255,9 +255,10 @@ public class BankingSystem {
     }
 
     public static Connection getDatabaseConnection() {
-        String url = "jdbc:mysql://localhost:3306/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-        String user = "root";
-        String password = "password";
+        String url = System.getenv().getOrDefault("MYSQL_URL",
+                "jdbc:mysql://localhost:3306/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+        String user = System.getenv().getOrDefault("MYSQL_USER", "root");
+        String password = System.getenv("MYSQL_PASSWORD");
 
         try {
             return DriverManager.getConnection(url, user, password);

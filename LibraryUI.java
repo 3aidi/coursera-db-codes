@@ -265,9 +265,12 @@ public class LibraryUI extends Application {
 
     private Connection connect() throws SQLException {
         // TODO 10: database credentials
-        String url      = "jdbc:mysql://localhost:3306/LibraryDB";
-        String user     = "root";
-        String password = "password";
+        String url      = System.getenv().getOrDefault("MYSQL_URL", "jdbc:mysql://localhost:3306/LibraryDB");
+        String user     = System.getenv().getOrDefault("MYSQL_USER", "root");
+        String password = System.getenv("MYSQL_PASSWORD");
+        if (password == null) {
+            throw new SQLException("MYSQL_PASSWORD is not set");
+        }
         return DriverManager.getConnection(url, user, password);
     }
 }
